@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sales Co-Pilot</title>
+    <meta name="description" content="AI-powered tool to analyze customer emails for sentiment and generate draft replies.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">✨</div>
+                <h1>Smart Sales Co-Pilot</h1>
+            </div>
+            <p class="subtitle">Analyze customer emails instantly for sentiment and draft a quick reply.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-content">
+            <!-- Left Column: Input -->
+            <section class="input-section glass-panel">
+                <label for="email-input">Customer Email</label>
+                <textarea id="email-input" placeholder="Paste the customer's email here..."></textarea>
+                
+                <button id="analyze-btn" class="primary-button">
+                    <span class="btn-text">Analyze Email</span>
+                    <span class="btn-loader" style="display: none;">
+                        <svg class="spinner" viewBox="0 0 50 50"><circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle></svg>
+                    </span>
+                </button>
+                <div id="error-message" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Right Column: Output -->
+            <section class="output-section glass-panel">
+                <div class="output-header">
+                    <h2>Analysis Results</h2>
+                </div>
+
+                <div class="results-container">
+                    <!-- Placeholder State -->
+                    <div id="empty-state" class="empty-state">
+                        <div class="empty-icon">Inbox</div>
+                        <p>Paste an email and click analyze to see results here.</p>
+                    </div>
+
+                    <!-- Analysis State -->
+                    <div id="analysis-content" class="analysis-content" style="display: none;">
+                        <div class="result-group">
+                            <h3>Sentiment</h3>
+                            <div id="sentiment-badge" class="badge">--</div>
+                        </div>
+
+                        <div class="result-group">
+                            <h3>Draft Reply (3 Sentences)</h3>
+                            <div id="draft-reply-box" class="reply-box"></div>
+                        </div>
+
+                        <div id="db-status" class="db-status">
+                            <span class="status-icon">✓</span> Saved to Database
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Main Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
